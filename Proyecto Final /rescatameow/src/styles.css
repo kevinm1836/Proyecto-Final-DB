@@ -1,0 +1,190 @@
+/* ===== COLORES CÁLIDOS Y CLAROS (cámbialos aquí y se actualiza todo el sitio) ===== */
+:root {
+  --miel: #f7b24d;        /* color principal (botones, huella) */
+  --miel-fuerte: #ee9a2c; /* miel al pasar el mouse */
+  --paprika: #d9573b;     /* acentos y corazones */
+  --cacao: #4a2c1c;       /* textos oscuros */
+  --durazno: #ffe6c7;     /* fondos suaves */
+  --crema: #fff9f0;       /* fondo de la página */
+  --sol: #ffd98e;         /* amarillo cálido para bandas */
+  --canela: #8a5a3c;      /* textos secundarios */
+}
+
+/* ===== BASE: fondo con huellitas + luces cálidas ===== */
+body {
+  color: var(--cacao); font-family: "Nunito", sans-serif;
+  background-color: var(--crema);
+  background-image: url("/patron-huellas.svg"),
+    radial-gradient(circle at 12% 8%, #ffe7bf 0, transparent 45%),
+    radial-gradient(circle at 92% 88%, #ffd8b0 0, transparent 45%);
+  background-size: 240px, auto, auto;
+  background-attachment: fixed;
+}
+h1, h2, h3, h4, h5, .brand-text { font-family: "Baloo 2", sans-serif; font-weight: 800; }
+h1 { font-size: clamp(1.9rem, 4vw + 1rem, 3.2rem); }
+h2 { font-size: clamp(1.5rem, 2vw + 1rem, 2.1rem); }
+.text-soft { color: var(--canela); }
+html, body { overflow-x: hidden; }
+img { max-width: 100%; }
+
+/* ===== ESTRUCTURA: el footer siempre queda al fondo de la pantalla ===== */
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.contenido { flex: 1; display: flex; flex-direction: column; }
+.contenido > main { flex: 1; }
+
+/* ===== SECCIONES (las páginas largas se dividen en bloques) ===== */
+.seccion { padding: 3.5rem 0; }
+.banda { background: linear-gradient(180deg, rgba(255,217,142,.55), rgba(255,230,199,.75)); }
+
+/* ===== BOTONES ===== */
+.btn-miel { background: var(--miel); color: var(--cacao); border: 0; font-weight: 700; border-radius: 50px; padding: .5rem 1.4rem; }
+.btn-miel:hover { background: var(--miel-fuerte); color: var(--cacao); }
+.btn-outline-cacao { border: 2px solid var(--cacao); color: var(--cacao); border-radius: 50px; font-weight: 700; }
+.btn-outline-cacao:hover { background: var(--cacao); color: var(--crema); }
+.btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--paprika); outline-offset: 2px; }
+
+/* ===== BARRA DE NAVEGACIÓN (clara y cálida) ===== */
+.navbar-meow { background: rgba(255, 241, 220, .96); box-shadow: 0 3px 14px rgba(74,44,28,.12); backdrop-filter: blur(6px); }
+.navbar-meow .nav-link { color: var(--cacao); font-weight: 700; padding: .3rem .6rem; border-radius: 20px; }
+.navbar-meow .nav-link:hover { color: var(--paprika); }
+.navbar-meow .nav-link.active { background: var(--sol); color: var(--cacao); }
+.brand-text { color: var(--cacao); font-size: 1.6rem; }
+.brand-text span { color: var(--paprika); }
+
+/* ===== INICIO: portada ===== */
+.collage { display: flex; justify-content: center; align-items: center; }
+.collage img { width: 30%; aspect-ratio: 3/4; object-fit: cover; border-radius: 22px; border: 6px solid #fff; box-shadow: 0 8px 20px rgba(74,44,28,.2); background: var(--durazno); }
+.collage img:nth-child(1) { transform: rotate(-6deg); margin-right: -4%; }
+.collage img:nth-child(2) { transform: translateY(-18px) scale(1.12); z-index: 2; }
+.collage img:nth-child(3) { transform: rotate(6deg); margin-left: -4%; }
+
+/* ===== TARJETAS ZIG-ZAG (cambian de lado: izquierda / derecha) ===== */
+.zig { background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 8px 22px rgba(74,44,28,.12); margin-bottom: 2rem; }
+.zig-alt { background: #fff1dc; }
+.zig-img { background: var(--durazno); display: grid; place-items: center; padding: 1.5rem; }
+.zig-alt .zig-img { background: var(--sol); }
+.zig-img img { max-height: 260px; border-radius: 20px; }
+
+/* ===== Aparición suave desde izquierda o derecha al hacer scroll ===== */
+.reveal { opacity: 0; transition: opacity .7s ease, transform .7s ease; }
+.from-left { transform: translateX(-60px); }
+.from-right { transform: translateX(60px); }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ===== Cifras, pasos, tips y testimonios (tarjetas simples) ===== */
+.tarjeta { background: #fff; border-radius: 22px; padding: 1.5rem; height: 100%; box-shadow: 0 6px 18px rgba(74,44,28,.1); }
+.paso-num { width: 46px; height: 46px; border-radius: 50%; background: var(--miel); display: grid; place-items: center; font-family: "Baloo 2"; font-weight: 800; font-size: 1.4rem; margin-bottom: .6rem; }
+.cifra { font-family: "Baloo 2"; font-weight: 800; font-size: 2.6rem; color: var(--paprika); line-height: 1; }
+.icono { font-size: 2rem; }
+
+
+/* ===== SLIDER (carrusel) ===== */
+.slide { min-height: 340px; border-radius: 28px; padding: 2.5rem; color: var(--cacao); display: flex; align-items: center; transition: background .4s; }
+.slide-0 { background: linear-gradient(120deg, #ffd37f, #ffe9b8); }
+.slide-1 { background: linear-gradient(120deg, #ffe0c2, #ffc79e); }
+.slide-2 { background: linear-gradient(120deg, #ffb48a, #ffd37f); }
+.slide img { width: 100%; max-width: 320px; height: 240px; object-fit: cover; border-radius: 24px; border: 6px solid var(--crema); }
+.dot { width: 12px; height: 12px; border-radius: 50%; border: 0; background: var(--sol); }
+.dot.on { background: var(--paprika); width: 30px; border-radius: 10px; }
+
+/* ===== TARJETAS (cards) DE GATITOS ===== */
+.gato-card { border: 0; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 6px 18px rgba(74,44,28,.12); height: 100%; }
+.gato-card img { height: 220px; object-fit: cover; background: var(--durazno); }
+.heart { background: #fff; border: 0; border-radius: 50%; width: 42px; height: 42px; font-size: 1.3rem; color: var(--paprika); position: absolute; top: 12px; right: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+.etiqueta { background: var(--durazno); color: var(--cacao); border-radius: 50px; padding: .15rem .7rem; font-size: .85rem; font-weight: 700; }
+
+/* ===== VENTANA MODAL ===== */
+.modal-fondo { position: fixed; inset: 0; background: rgba(74,44,28,.6); z-index: 1050; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal-caja { background: var(--crema); border-radius: 26px; max-width: 760px; width: 100%; max-height: 92vh; overflow: auto; position: relative; }
+.modal-caja img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
+.cerrar { position: absolute; top: 12px; right: 14px; z-index: 2; border: 0; background: var(--cacao); color: var(--crema); width: 38px; height: 38px; border-radius: 50%; }
+
+/* ===== LOGIN / REGISTRO (centrado en pantalla) ===== */
+.login-pagina { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+.login-caja { width: 100%; max-width: 900px; background: #fff; border-radius: 28px; box-shadow: 0 10px 30px rgba(74,44,28,.16); }
+.login-caja form { display: flex; flex-direction: column; justify-content: center; }
+.login-caja h1 { text-align: center; }
+.login-lado { background: linear-gradient(150deg, #ffcf7a, #f59a6b); color: var(--cacao); border-radius: 28px 0 0 28px; }
+
+/* ===== FOOTER (pie de página con redes y contacto) ===== */
+.pie { background: linear-gradient(180deg, #ffd78f, #f7b24d); color: var(--cacao); padding-top: 2.5rem; }
+.pie a { color: var(--cacao); }
+.pie h3 { font-size: 1.15rem; }
+.redes { display: flex; gap: .6rem; flex-wrap: wrap; }
+.redes a { width: 44px; height: 44px; border-radius: 50%; background: var(--cacao); color: var(--crema); display: grid; place-items: center; transition: background .2s; }
+.redes a:hover { background: var(--paprika); color: #fff; }
+.pie-linea { border-top: 1px solid rgba(74,44,28,.25); margin-top: 2rem; padding: 1rem 0; font-size: .9rem; }
+
+/* ===== RESPONSIVE ===== */
+/* Celulares */
+@media (max-width: 767.98px) {
+  body { background-attachment: scroll; }
+  .seccion { padding: 2.5rem 0; }
+  .slide { padding: 1.5rem; min-height: 0; text-align: center; border-radius: 22px; }
+  .slide img { height: 170px; max-width: 240px; }
+  .btn { min-height: 44px; }
+  .dot { min-height: 12px; }
+  .heart { width: 46px; height: 46px; }
+  .gato-card img { height: 200px; }
+  .modal-fondo { padding: .5rem; align-items: flex-end; }
+  .modal-caja { border-radius: 22px 22px 0 0; }
+  .modal-caja img { min-height: 0; height: 210px; }
+  .modal-caja .btn { flex: 1 1 100%; }
+  main .btn-outline-cacao.mb-4 { width: 100%; }
+  .login-lado { border-radius: 28px 28px 0 0; padding: 1.5rem !important; }
+  .login-lado h2 { font-size: 1.3rem; }
+  .from-left { transform: translateX(-30px); }
+  .from-right { transform: translateX(30px); }
+  .collage { margin-top: 1.5rem; }
+  .pie { text-align: center; }
+  .redes { justify-content: center; }
+}
+/* Tablet */
+@media (min-width: 768px) and (max-width: 991.98px) { .slide img { height: 210px; } }
+/* PC grande */
+@media (min-width: 1400px) {
+  .container { max-width: 1280px; }
+  .slide { min-height: 400px; padding: 3.5rem; }
+  .slide img { max-width: 400px; height: 300px; }
+  .gato-card img { height: 260px; }
+}
+/* Si la persona prefiere menos movimiento, no animamos */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ===== SLIDER SUAVE: fundido cruzado entre diapositivas ===== */
+/* Todas las diapositivas ocupan el mismo lugar (grid) y se encima una sobre otra */
+.slider { display: grid; }
+.slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 1.1s ease-in-out, visibility 0s linear 1.1s; }
+.slide.activo { opacity: 1; visibility: visible; transition: opacity 1.1s ease-in-out, visibility 0s; }
+
+/* El texto sube suavemente y aparece un poquito después del fondo */
+.slide-texto { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.slide.activo .slide-texto { opacity: 1; transform: none; transition: opacity .9s ease .35s, transform 1s cubic-bezier(.22, 1, .36, 1) .35s; }
+
+/* La foto hace un zoom muy leve al entrar (de 1.07 a 1) */
+.slide img { transform: scale(1.07); transition: transform 1.8s cubic-bezier(.22, 1, .36, 1); }
+.slide.activo img { transform: scale(1); }
+
+/* Los puntitos también cambian con suavidad */
+.dot { transition: width .5s ease, background .5s ease; }
+
+/* ===== PREGUNTAS FRECUENTES (despliegue suave) ===== */
+.faq-item { background: #fff; border-radius: 18px; margin-bottom: .8rem; box-shadow: 0 4px 12px rgba(74,44,28,.08); transition: box-shadow .4s ease; }
+.faq-item.abierto { box-shadow: 0 8px 22px rgba(74,44,28,.14); }
+.faq-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: none; border: 0; padding: 1rem 1.3rem; font-weight: 700; text-align: left; color: inherit; border-radius: 18px; }
+.faq-flecha { color: var(--paprika); transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.faq-item.abierto .faq-flecha { transform: rotate(180deg); }
+
+/* Truco: la fila del grid pasa de 0fr (cerrada) a 1fr (altura real del texto), y eso sí se puede animar */
+.faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s cubic-bezier(.22, 1, .36, 1); }
+.faq-item.abierto .faq-panel { grid-template-rows: 1fr; }
+.faq-panel > div { overflow: hidden; min-height: 0; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .55s; }
+.faq-item.abierto .faq-panel > div { opacity: 1; visibility: visible; transition: opacity .6s ease .12s, visibility 0s; }
+.faq-panel p { margin: 0; padding: 0 1.3rem 1.1rem; color: var(--canela); }
+
+/* ===== AVISO (mensaje corto abajo en la pantalla) ===== */
+.aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 1100; max-width: 92vw; display: flex; align-items: center; gap: .8rem; background: var(--cacao); color: var(--crema); padding: .8rem 1.3rem; border-radius: 50px; box-shadow: 0 8px 24px rgba(74,44,28,.35); }
+.aviso button { background: none; border: 0; color: inherit; font-size: 1.1rem; padding: 0 .2rem; }

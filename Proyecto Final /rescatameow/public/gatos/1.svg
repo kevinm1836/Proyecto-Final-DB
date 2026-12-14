@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+<rect width="600" height="450" fill="#ffe3c2"/>
+<circle cx="90" cy="80" r="40" fill="#fff" opacity=".35"/><circle cx="520" cy="370" r="60" fill="#fff" opacity=".3"/>
+<!-- cuerpo -->
+<ellipse cx="300" cy="450" rx="190" ry="120" fill="#e8d2b0"/>
+<!-- orejas -->
+<path d="M165 215L150 85l115 60z" fill="#e8d2b0"/><path d="M435 215l15-130-115 60z" fill="#e8d2b0"/>
+<path d="M175 185l-8-65 55 30z" fill="#f4a6a0"/><path d="M425 185l8-65-55 30z" fill="#f4a6a0"/>
+<!-- cabeza -->
+<ellipse cx="300" cy="250" rx="150" ry="125" fill="#e8d2b0"/>
+<ellipse cx="300" cy="270" rx="95" ry="80" fill="#6b4a35" opacity=".55"/>
+<!-- hocico -->
+<ellipse cx="300" cy="300" rx="52" ry="38" fill="#ffffff" opacity=".9"/>
+<!-- ojos -->
+<ellipse cx="238" cy="240" rx="27" ry="31" fill="#4aa3d9"/><ellipse cx="362" cy="240" rx="27" ry="31" fill="#4aa3d9"/>
+<ellipse cx="238" cy="240" rx="9" ry="22" fill="#1b1b1b"/><ellipse cx="362" cy="240" rx="9" ry="22" fill="#1b1b1b"/>
+<circle cx="230" cy="228" r="7" fill="#fff"/><circle cx="354" cy="228" r="7" fill="#fff"/>
+<!-- nariz y boca -->
+<path d="M286 286h28l-14 17z" fill="#e07a82"/>
+<path d="M300 303v14M300 317c-10 12-26 12-34 2M300 317c10 12 26 12 34 2" stroke="#3b2418" stroke-width="4" fill="none" stroke-linecap="round"/>
+<!-- bigotes -->
+<g stroke="#3b2418" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M250 305l-80-12M250 318l-82 8M350 305l80-12M350 318l82 8"/></g>
+</svg>
